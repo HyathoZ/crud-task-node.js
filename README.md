@@ -1,30 +1,21 @@
-# Getting Started with [Fastify-CLI](https://www.npmjs.com/package/fastify-cli)
+# API Tasks
 
-This project was bootstrapped with Fastify-CLI.
+API REST desenvolvida com Fastify e MySQL para gerenciamento de tarefas.
 
-## Available Scripts
+## Tecnologias
 
-In the project directory, you can run:
+- Node.js
+- Fastify
+- MySQL
 
-### `npm run dev`
+## Instalação
 
-To start the app in dev mode.\
-Open [http://localhost:3000](http://localhost:3000) to view it in the browser.
+npm install
 
-### `npm start`
+## Rodar o projeto
 
-For production mode
-
-### `npm run test`
-
-Run the test cases.
-
-## Learn More
-
-To learn Fastify, check out the [Fastify documentation](https://fastify.dev/docs/latest/).
+npm run dev
 
 ## Criar banco de dados
-
-Execute:
 
 mysql -u root -p < database/init.sql
