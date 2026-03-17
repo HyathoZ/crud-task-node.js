@@ -1,37 +1,29 @@
-let tasks = [];
+async function getTasks(db) {
+  const [rows] = await db.query("SELECT * FROM tasks")
+  return rows
+}
 
-function createTask(task) {
-  tasks.push({ id: +1, ...task });
-  return task;
+async function createTask(db, name, description, date) {
+  await db.query(
+    "INSERT INTO tasks (name, description, date) VALUES (?, ?, ?)",
+    [name, description, date]
+  )
 }
-function getTasks() {
-  return tasks;
+
+async function updateTask(db, id, name, description, date) {
+  await db.query(
+    "UPDATE tasks SET name = ?, description = ?, date = ? WHERE id = ?",
+    [name, description, date, id]
+  )
 }
-function updateTask(id, newValue) {
-  if(!tasks.length){
-    return "Não existem tasks"
-  }
-  const index = tasks.findIndex((task) => task.id === Number(id));
-  if(index === -1){
-    return "Id não foi encontrado"
-  }
-  tasks[index] = { id: tasks[index].id, ...newValue };
-  return "Task atualizada com sucesso"
+
+async function deleteTask(db, id) {
+  await db.query("DELETE FROM tasks WHERE id = ?", [id])
 }
-function deleteTask(id) {
-  if(!tasks.length){
-    return "Não existem tasks"
-  }
-  const index = tasks.findIndex((task) => task.id === Number(id));
-  if(index === -1){
-    return "Id não foi encontrado"
-  }
-  delete tasks[index];
-  return "Task deletada com sucesso"
-}
+
 module.exports = {
   getTasks,
   createTask,
   updateTask,
-  deleteTask
-};
+  deleteTask,
+}

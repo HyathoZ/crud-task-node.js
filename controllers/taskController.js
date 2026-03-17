@@ -1,40 +1,52 @@
-const taskModel = require("../models/taskModel");
+const taskModel = require("../models/taskModel")
 
 async function getTasks(request, reply) {
-  const [rows] = await request.server.db.query("SELECT * FROM tasks");
-  return rows;
+  return await taskModel.getTasks(request.server.db)
 }
 
 async function createTask(request, reply) {
-  const { name, description, date } = request.body;
+  const { name, description, date } = request.body
 
-  await request.server.db.query(
-    `INSERT INTO tasks (name, description, date) VALUES (?, ?, ?)`,
-    [name, description, date],
-  );
+  if (!name) {
+    return reply.status(400).send({ erro: "Nome é obrigatório" })
+  }
 
-  return { message: "Task criada" };
+  await taskModel.createTask(
+    request.server.db,
+    name,
+    description,
+    date
+  )
+
+  return { message: "Task criada" }
 }
+
 async function updateTask(request, reply) {
-  const { id } = request.params;
-  const { name, description, date } = request.body;
+  const { id } = request.params
+  const { name, description, date } = request.body
 
-  await request.server.db.query(
-    `UPDATE tasks SET name = ?, description = ?, date = ? WHERE id = ?`,
-    [name, description, date, id],
-  );
-  return { message: "Task atualizada com sucesso" };
+  await taskModel.updateTask(
+    request.server.db,
+    id,
+    name,
+    description,
+    date
+  )
+
+  return { message: "Task atualizada com sucesso" }
 }
+
 async function deleteTask(request, reply) {
-  const { id } = request.params;
+  const { id } = request.params
 
-  await request.server.db.query(`DELETE FROM tasks WHERE id = ?`, [id]);
-  return { message: "Task deletada com sucesso" };
+  await taskModel.deleteTask(request.server.db, id)
+
+  return { message: "Task deletada com sucesso" }
 }
 
-module.exports = {
+module.exports ={
   getTasks,
   createTask,
   updateTask,
-  deleteTask,
-};
+  deleteTask
+}
